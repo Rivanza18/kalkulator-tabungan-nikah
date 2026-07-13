@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Kalkulator Tabungan Nikah</title>
+
+</head>
+
+<body>
+
+<h1>💖 Hitungan Tabungan Nikah</h1>
+
+<form method="POST">
+
+    <p>Tabungan Rivan</p>
+    <input type="number" name="a" required>
+
+    <p>Tabungan Vivi</p>
+    <input type="number" name="b" required>
+
+    <p>Tabungan Rivan per Bulan</p>
+    <input type="number" name="c" required>
+
+    <p>Tabungan Vivi per Bulan</p>
+    <input type="number" name="d" required>
+
+    <p>Target Bulan</p>
+    <input type="number" name="e" required>
+
+    <p>Target Tabungan</p>
+    <input type="number" name="f" required>
+
+    <br><br>
+
+    <button type="submit">Hitung</button>
+
+</form>
+
+{% if hasil %}
+
+<hr>
+
+<h2>Hasil</h2>
+
+<p>Total Tabungan Awal : Rp {{ "{:,.0f}".format(hasil.awal) }}</p>
+
+<p>Total Nabung/Bulan : Rp {{ "{:,.0f}".format(hasil.perbulan) }}</p>
+
+<p>Total Akhir : Rp {{ "{:,.0f}".format(hasil.total) }}</p>
+
+<h3>{{ hasil.status }}</h3>
+
+<p>{{ hasil.saran|safe }}</p>
+
+{% endif %}
+
+</body>
+
+</html>
